@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Shreya 🌸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg:#0d0208;
+  --pink:#ff4fa3;
+  --soft:#ffd6e8;
+  --glow:0 0 20px rgba(255,79,163,.6);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:radial-gradient(circle at top,#2b0617,var(--bg));
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  color:var(--soft);
+  overflow-x:hidden;
+}
+
+/* FLOWERS */
+.flower{
+  position:fixed;
+  top:-10vh;
+  font-size:20px;
+  animation:fall linear infinite;
+  opacity:.35;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* CONTAINER */
+.container{
+  max-width:420px;
+  margin:70px auto;
+  padding:30px 22px 40px;
+  background:linear-gradient(160deg,#14030b,#2a0817);
+  border-radius:30px;
+  box-shadow:0 0 40px rgba(255,79,163,.2);
+  text-align:center;
+  animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  color:var(--pink);
+  text-shadow:var(--glow);
+  margin-bottom:10px;
+}
+
+.tagline{
+  font-size:.9rem;
+  opacity:.8;
+  margin-bottom:25px;
+}
+
+/* HEART */
+.heart{
+  width:32px;
+  height:32px;
+  background:var(--pink);
+  margin:20px auto;
+  transform:rotate(45deg);
+  animation:pulse 1.4s infinite;
+  box-shadow:var(--glow);
+}
+.heart:before,.heart:after{
+  content:'';
+  width:32px;
+  height:32px;
+  background:var(--pink);
+  border-radius:50%;
+  position:absolute;
+}
+.heart:before{top:-16px;left:0;}
+.heart:after{left:-16px;top:0;}
+
+@keyframes pulse{
+  50%{transform:rotate(45deg) scale(1.15);}
+}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  padding:12px 26px;
+  background:linear-gradient(135deg,#ff2f92,#ff7abf);
+  border:none;
+  border-radius:40px;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:var(--glow);
+  transition:.3s;
+}
+button:hover{
+  transform:scale(1.05);
+}
+
+/* LETTER */
+.letter{
+  display:none;
+  margin-top:25px;
+  font-size:.95rem;
+  line-height:1.9;
+  animation:fadeUp 1s ease;
+}
+
+.signature{
+  margin-top:18px;
+  text-align:right;
+  font-style:italic;
+  color:var(--pink);
+}
+
+/* FOOT NOTE */
+.note{
+  margin-top:25px;
+  font-size:.75rem;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* FLOWER RAIN */
+const flowers=["🌸","🌷","🌹","💮","🌺"];
+for(let i=0;i<35;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=16+Math.random()*20+"px";
+  f.style.animationDuration=5+Math.random()*7+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="container">
+  <h1>Sorry Shreya</h1>
+  <div class="tagline">from a heart that finally understood</div>
+
+  <div class="heart"></div>
+
+  <button onclick="showLetter()">Open Flowers 🌸</button>
+
+  <div class="letter" id="letter">
+    <p>
+      Shreya,<br><br>
+      Main jaanta hoon maine tumhe hurt kiya  
+      aur trust ko baar-baar tod diya.  
+      Iska koi excuse nahi hota.
+    </p>
+
+    <p>
+      Main real life me tumhe flowers dene nahi aa sakta,  
+      isliye yeh chhota sa page hi le lo 🌸  
+      bina pressure, bina demand.
+    </p>
+
+    <p>
+      Main yeh nahi keh raha ki tum maan jao,  
+      bas itna chahta hoon ki  
+      tum yeh jaan lo —  
+      main khud ko badalne par kaam kar raha hoon,  
+      silently.
+    </p>
+
+    <p>
+      Agar kabhi lage ki distance ke baad bhi  
+      meri respect aur consistency real hai,  
+      toh theek.  
+      Nahi lage — toh bhi main tumhari choice ka respect karta hoon.
+    </p>
+
+    <p>
+      Tum hamesha happiness deserve karti ho.
+    </p>
+
+    <div class="signature">— Nitin</div>
+  </div>
+
+  <div class="note">
+    This page asks for nothing.<br>
+    Just flowers, honesty, and sorry.
+  </div>
+</div>
+
+<script>
+function showLetter(){
+  document.getElementById("letter").style.display="block";
+}
+</script>
+
+</body>
+</html>
